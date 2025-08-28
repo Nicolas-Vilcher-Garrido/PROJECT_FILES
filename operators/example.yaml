@@ -1,0 +1,13 @@
+sheets: ["(?i).*"]
+sheets_regex: true
+header_must_contain: ["compet", "receit|premi", "despesa\\s*oper|sinistr"]
+header_search_rows: 30
+header_row_fallback: 0
+
+column_map_regex:
+  competencia:   ["compet", "datacompet", "comp"]
+  beneficiarios: ["benefici", "vidas"]
+  receita:       ["\\breceita\\b", "premi"]
+  despesa_oper:  ["despesa\\s*oper", "\\bsinistr"]
+  perc_sinistr:  ["^%\\s*sinistr", "sinistralidade\\s*%", "%sinistr"]
+  estipulante:   ["\\bestip", "estipulante", "cod\\.?\\s*estip", "contrat", "grupo", "empresa", "cliente"]
